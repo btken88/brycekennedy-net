@@ -1,0 +1,72 @@
+.demo-shell {
+  padding-bottom: 80px;
+}
+
+.demo-shell-subtitle {
+  display: inline-block;
+  font-size: 1rem;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: rgba(108, 140, 255, 0.12);
+  color: var(--color-accent);
+  margin-top: 8px;
+  font-family: var(--font-mono);
+}
+
+.demo-shell-content {
+  margin-bottom: 48px;
+}
+
+/* Annotations */
+.annotations-section {
+  border-top: 1px solid var(--color-border);
+  padding-top: 40px;
+  margin-top: 40px;
+}
+
+.annotations-title {
+  font-size: 1.5rem;
+  margin-bottom: 28px;
+}
+
+.annotations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.annotation-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.annotation-num {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-accent-glow);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.annotation-body strong {
+  display: block;
+  color: var(--color-text);
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.annotation-body p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin: 0;
+}

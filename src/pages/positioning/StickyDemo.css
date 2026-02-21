@@ -1,0 +1,11 @@
+.sticky-scroll-container {
+  background: var(--color-surface-raised);
+}
+
+.sticky-section {
+  background: var(--color-surface-raised);
+}
+
+.sticky-section-content {
+  background: var(--color-surface-raised);
+}
