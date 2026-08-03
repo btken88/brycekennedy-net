@@ -1,0 +1,36 @@
+.trips-page {
+  padding: 1.5em 1.5em;
+}
+
+.trips-header {
+  margin-bottom: 1em;
+}
+
+.trips-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.trips-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+
+.trips-empty {
+  color: var(--color-text-faint);
+  font-style: italic;
+}
+
+.trips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+}
+
+.trip-card-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: .5em;
+}

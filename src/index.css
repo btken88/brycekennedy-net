@@ -6,25 +6,46 @@
 }
 
 :root {
-  --color-bg: #0f1117;
-  --color-surface: #1a1d27;
-  --color-surface-raised: #22263a;
-  --color-border: #2e3350;
-  --color-accent: #6c8cff;
-  --color-accent-glow: rgba(108, 140, 255, 0.15);
-  --color-accent-2: #a78bfa;
-  --color-text: #e2e8f0;
-  --color-text-muted: #8892a4;
-  --color-text-faint: #4a5568;
+  /* Dark mode (default) */
+  --color-bg: #0b1214;
+  --color-surface: #121c1f;
+  --color-surface-raised: #1a2a2e;
+  --color-border: #1e3a40;
+  --color-accent: #2dd4bf;
+  --color-accent-glow: rgba(45, 212, 191, 0.15);
+  --color-accent-2: #38bdf8;
+  --color-text: #e2f0ef;
+  --color-text-muted: #7fa8a4;
+  --color-text-faint: #3d5a58;
   --color-success: #34d399;
   --color-warning: #fbbf24;
   --color-danger: #f87171;
-  --color-code: #f472b6;
+  --color-code: #67e8f9;
   --radius: 8px;
   --radius-lg: 14px;
   --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   --transition: 0.2s ease;
   --font-mono: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: #f0faf9;
+    --color-surface: #ffffff;
+    --color-surface-raised: #e6f7f5;
+    --color-border: #b2ddd8;
+    --color-accent: #0d9488;
+    --color-accent-glow: rgba(13, 148, 136, 0.12);
+    --color-accent-2: #0284c7;
+    --color-text: #0f2b29;
+    --color-text-muted: #3d6e6a;
+    --color-text-faint: #99c5c1;
+    --color-success: #059669;
+    --color-warning: #d97706;
+    --color-danger: #dc2626;
+    --color-code: #0e7490;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
 }
 
 html {

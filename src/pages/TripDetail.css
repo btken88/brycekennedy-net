@@ -1,0 +1,124 @@
+.trip-detail-page {
+  padding: 3rem 1.5rem 5rem;
+}
+
+.trip-detail-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.trip-back-link {
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  font-weight: 600;
+}
+
+.trip-detail-header {
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+}
+
+.trip-detail-kicker {
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.trip-detail-header h1 {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  letter-spacing: -0.04em;
+}
+
+.trip-markdown {
+  max-width: 760px;
+}
+
+.trip-markdown h1,
+.trip-markdown h2,
+.trip-markdown h3,
+.trip-markdown h4 {
+  margin: 2.5rem 0 1rem;
+}
+
+.trip-markdown h1 {
+  font-size: 2.5rem;
+}
+
+.trip-markdown h2 {
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.5rem;
+}
+
+.trip-markdown h3 {
+  color: var(--color-accent);
+}
+
+.trip-markdown p,
+.trip-markdown ul,
+.trip-markdown ol,
+.trip-markdown blockquote,
+.trip-markdown table {
+  margin-bottom: 1.25rem;
+}
+
+.trip-markdown ul,
+.trip-markdown ol {
+  color: var(--color-text-muted);
+  padding-left: 1.5rem;
+}
+
+.trip-markdown li + li {
+  margin-top: 0.45rem;
+}
+
+.trip-markdown strong {
+  color: var(--color-text);
+}
+
+.trip-markdown blockquote {
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-accent);
+  padding: 1rem 1.25rem;
+}
+
+.trip-markdown blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.trip-markdown table {
+  border-collapse: collapse;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  width: max-content;
+}
+
+.trip-markdown th,
+.trip-markdown td {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 1rem 0.75rem 0;
+  text-align: left;
+}
+
+.trip-markdown th {
+  color: var(--color-text);
+}
+
+.trip-markdown img {
+  height: auto;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .trip-detail-page {
+    padding: 2rem 1rem 4rem;
+  }
+
+  .trip-markdown h1 {
+    font-size: 2rem;
+  }
+}

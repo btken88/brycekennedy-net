@@ -128,11 +128,11 @@
 }
 
 /* Timeline */
-.timeline {
+.timeline-items {
   position: relative;
 }
 
-.timeline::before {
+.timeline-items::before {
   content: '';
   position: absolute;
   left: 8px;
