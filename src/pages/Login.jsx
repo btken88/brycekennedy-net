@@ -10,6 +10,7 @@ import {
 } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
 import { useAuth } from '../context/AuthContext';
+import { trackEvent } from '../analytics';
 import './Login.css';
 
 function friendlyError(code) {
@@ -59,6 +60,7 @@ export default function Login() {
   }
 
   function switchTab(t) {
+    trackEvent('login_method_selected', { method: t });
     setTab(t);
     setError('');
     setEmailMode('signin');
@@ -68,9 +70,12 @@ export default function Login() {
 
   async function handleGoogle() {
     setError('');
+    trackEvent('login_attempt', { method: 'google' });
     try {
       await signInWithPopup(auth, googleProvider);
+      trackEvent('login', { method: 'google' });
     } catch (err) {
+      trackEvent('login_error', { method: 'google', error_code: err.code ?? 'unknown' });
       setError('Google sign-in failed. Please try again.');
     }
   }
@@ -79,6 +84,7 @@ export default function Login() {
     e.preventDefault();
     setError('');
     setLoading(true);
+    trackEvent('login_attempt', { method: emailMode });
     try {
       if (emailMode === 'signup') {
         const cred = await createUserWithEmailAndPassword(auth, email, password);
@@ -86,7 +92,9 @@ export default function Login() {
       } else {
         await signInWithEmailAndPassword(auth, email, password);
       }
+      trackEvent(emailMode === 'signup' ? 'sign_up' : 'login', { method: 'email' });
     } catch (err) {
+      trackEvent('login_error', { method: emailMode, error_code: err.code ?? 'unknown' });
       setError(friendlyError(err.code));
     } finally {
       setLoading(false);
@@ -97,6 +105,7 @@ export default function Login() {
     e.preventDefault();
     setError('');
     setLoading(true);
+    trackEvent('login_attempt', { method: 'phone' });
     try {
       if (recaptchaRef.current) {
         recaptchaRef.current.clear();
@@ -106,6 +115,7 @@ export default function Login() {
       setConfirmationResult(result);
       setPhoneStep('otp');
     } catch (err) {
+      trackEvent('login_error', { method: 'phone', error_code: err.code ?? 'unknown' });
       recaptchaRef.current?.clear();
       recaptchaRef.current = null;
       setError(friendlyError(err.code));
@@ -120,7 +130,9 @@ export default function Login() {
     setLoading(true);
     try {
       await confirmationResult.confirm(otp);
+      trackEvent('login', { method: 'phone' });
     } catch (err) {
+      trackEvent('login_error', { method: 'phone', error_code: err.code ?? 'unknown' });
       setError(friendlyError(err.code));
     } finally {
       setLoading(false);

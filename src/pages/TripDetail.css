@@ -1,10 +1,12 @@
 .trip-detail-page {
-  padding: 3rem 1.5rem 5rem;
+  padding: 3rem 0 5rem;
 }
 
-.trip-detail-container {
-  max-width: 900px;
-  margin: 0 auto;
+.trip-detail-layout {
+  align-items: start;
+  display: grid;
+  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) 340px;
 }
 
 .trip-back-link {
@@ -115,10 +117,30 @@
 
 @media (max-width: 600px) {
   .trip-detail-page {
-    padding: 2rem 1rem 4rem;
+    padding: 2rem 0 4rem;
   }
 
   .trip-markdown h1 {
     font-size: 2rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .trip-detail-layout {
+    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+
+@media (max-width: 800px) {
+  .trip-detail-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trip-detail-main,
+  .trip-markdown {
+    max-width: none;
+    width: 100%;
   }
 }

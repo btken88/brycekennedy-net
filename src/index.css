@@ -23,6 +23,7 @@
   --color-code: #67e8f9;
   --radius: 8px;
   --radius-lg: 14px;
+  --content-max-width: 1100px;
   --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   --transition: 0.2s ease;
   --font-mono: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
@@ -110,7 +111,7 @@ code {
 }
 
 .container {
-  max-width: 1100px;
+  max-width: var(--content-max-width);
   margin: 0 auto;
   padding: 0 24px;
 }

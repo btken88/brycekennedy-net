@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { trackEvent } from '../analytics';
 import './Resources.css';
 
 const resources = [
@@ -49,7 +50,12 @@ export default function Resources() {
             );
 
             return r.to ? (
-              <Link key={i} to={r.to} className="resource-link">{inner}</Link>
+              <Link
+                key={i}
+                to={r.to}
+                className="resource-link"
+                onClick={() => trackEvent('resource_click', { resource_name: r.title, destination: r.to })}
+              >{inner}</Link>
             ) : (
               <div key={i}>{inner}</div>
             );

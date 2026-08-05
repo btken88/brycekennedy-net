@@ -11,7 +11,7 @@
 }
 
 .nav-inner {
-  max-width: 1100px;
+  max-width: var(--content-max-width);
   margin: 0 auto;
   padding: 0 24px;
   height: 100%;
@@ -21,20 +21,20 @@
 }
 
 .nav-logo {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--color-text);
+  align-items: center;
+  display: flex;
   text-decoration: none;
-  letter-spacing: -0.03em;
   transition: color var(--transition);
 }
 
-.nav-logo:hover {
-  color: var(--color-accent);
+.nav-logo img {
+  display: block;
+  height: 38px;
+  width: 38px;
 }
 
-.nav-logo-dot {
-  color: var(--color-accent);
+.nav-logo:hover {
+  opacity: 0.85;
 }
 
 .nav-links {

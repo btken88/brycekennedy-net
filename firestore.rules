@@ -6,5 +6,21 @@ service cloud.firestore {
       allow read: if request.auth != null && request.auth.uid == userId;
       allow write: if false;
     }
+
+    match /trips/{tripSlug}/comments/{commentId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000;
+      allow update: if request.auth != null
+        && resource.data.authorId == request.auth.uid
+        && request.resource.data.authorId == resource.data.authorId;
+      allow delete: if request.auth != null
+        && (resource.data.authorId == request.auth.uid
+          || (resource.data.parentId != null
+            && get(/databases/$(database)/documents/trips/$(tripSlug)/comments/$(resource.data.parentId)).data.authorId == request.auth.uid));
+    }
   }
 }

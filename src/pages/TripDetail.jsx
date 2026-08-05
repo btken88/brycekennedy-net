@@ -1,5 +1,7 @@
 import { marked } from 'marked';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import Comments from '../components/Comments';
+import { trackEvent } from '../analytics';
 import './TripDetail.css';
 
 const tripDocuments = {
@@ -36,16 +38,25 @@ export default function TripDetail() {
 
   return (
     <div className="trip-detail-page">
-      <div className="trip-detail-container">
-        <Link className="trip-back-link" to="/trips">← All trips</Link>
-        <header className="trip-detail-header">
-          <p className="trip-detail-kicker">Trip itinerary</p>
-          <h1>{trip.title}</h1>
-        </header>
-        <article
-          className="trip-markdown"
-          dangerouslySetInnerHTML={{ __html: marked.parse(trip.content) }}
-        />
+      <div className="trip-detail-container container">
+        <Link
+          className="trip-back-link"
+          to="/trips"
+          onClick={() => trackEvent('trip_list_return', { trip_slug: tripSlug })}
+        >← All trips</Link>
+        <div className="trip-detail-layout">
+          <main className="trip-detail-main">
+            <header className="trip-detail-header">
+              <p className="trip-detail-kicker">Trip itinerary</p>
+              <h1>{trip.title}</h1>
+            </header>
+            <article
+              className="trip-markdown"
+              dangerouslySetInnerHTML={{ __html: marked.parse(trip.content) }}
+            />
+          </main>
+          <Comments tripSlug={tripSlug} />
+        </div>
       </div>
     </div>
   );
