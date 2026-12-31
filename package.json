@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "espeak-ng": "^1.0.2",
     "firebase": "^12.17.0",
     "marked": "^18.0.7",
     "react": "^19.2.8",

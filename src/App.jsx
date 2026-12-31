@@ -17,6 +17,9 @@ import FixedDemo from './pages/positioning/FixedDemo';
 import StickyDemo from './pages/positioning/StickyDemo';
 import StackingDemo from './pages/positioning/StackingDemo';
 import Playground from './pages/positioning/Playground';
+import PronunciationLayout from './pages/pronunciation/PronunciationLayout';
+import LookupPage from './pages/pronunciation/LookupPage';
+import ChartPage from './pages/pronunciation/ChartPage';
 import { trackPageView } from './analytics';
 
 const pageMetadata = [
@@ -27,6 +30,8 @@ const pageMetadata = [
   { match: (pathname) => pathname.startsWith('/trips/'), title: 'Trip Detail | Bryce Kennedy', description: 'Detailed travel plans and recommendations.' },
   { match: (pathname) => pathname === '/resources', title: 'Resources | Bryce Kennedy', description: 'Web development guides, references, and interactive tools.' },
   { match: (pathname) => pathname.startsWith('/resources/positioning'), title: 'CSS Positioning | Bryce Kennedy', description: 'Interactive CSS positioning references and demos.' },
+  { match: (pathname) => pathname === '/resources/pronunciation/chart', title: 'IPA Sound Chart | Bryce Kennedy', description: 'An interactive IPA chart of English sounds you can click to hear.' },
+  { match: (pathname) => pathname.startsWith('/resources/pronunciation'), title: 'Pronunciation Playground | Bryce Kennedy', description: "Look up a word's IPA, hear it, swap individual sounds and hear the result." },
 ];
 
 function PageAnalytics() {
@@ -86,6 +91,10 @@ function App() {
               <Route path="/resources/positioning/sticky" element={<StickyDemo />} />
               <Route path="/resources/positioning/stacking" element={<StackingDemo />} />
               <Route path="/resources/positioning/playground" element={<Playground />} />
+              <Route path="/resources/pronunciation" element={<PronunciationLayout />}>
+                <Route index element={<LookupPage />} />
+                <Route path="chart" element={<ChartPage />} />
+              </Route>
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>

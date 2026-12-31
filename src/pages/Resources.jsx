@@ -14,6 +14,16 @@ const resources = [
     featured: true,
   },
   {
+    title: 'Pronunciation Playground',
+    description:
+      "Look up any English word's IPA, hear it spoken, then swap individual sounds and hear the result. Includes an interactive IPA sound chart.",
+    to: '/resources/pronunciation',
+    tag: 'Language',
+    tagClass: 'tag-green',
+    icon: 'ə',
+    featured: true,
+  },
+  {
     title: 'More coming soon',
     description: 'Additional references and guides will appear here over time.',
     to: null,
